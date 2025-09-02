@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Site</title>
+  </head>
+  <body>
+    <h1>Test Site</h1>
+    <p>This is a test site.</p>
+    <script src="./gatekeeper.umd.js"></script>
+    <div
+      id="login-container"
+      style="
+        max-width: 350px;
+        margin: 40px auto;
+        padding: 2em;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px #eee;
+      "
+    >
+      <h2 style="text-align: center">Login</h2>
+      <form id="login-form" autocomplete="off">
+        <div style="margin-bottom: 1em">
+          <label for="username" style="display: block; margin-bottom: 0.3em"
+            >Username</label
+          >
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            style="width: 100%; padding: 0.5em"
+          />
+        </div>
+        <div style="margin-bottom: 1em">
+          <label for="password" style="display: block; margin-bottom: 0.3em"
+            >Password</label
+          >
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            style="width: 100%; padding: 0.5em"
+          />
+        </div>
+        <div
+          id="gk-status"
+          style="margin-bottom: 1em; color: #888; font-size: 0.95em"
+        ></div>
+        <button
+          type="submit"
+          id="login-btn"
+          style="
+            width: 100%;
+            padding: 0.7em;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+          "
+        >
+          Login
+        </button>
+      </form>
+      <div id="login-message" style="margin-top: 1em; text-align: center"></div>
+    </div>
+    <script>
+      const SITE_KEY = "demo-site-key-12345"; // Replace with your actual site key
+
+      const loginForm = document.getElementById("login-form");
+      const loginBtn = document.getElementById("login-btn");
+      const gkStatus = document.getElementById("gk-status");
+      const loginMessage = document.getElementById("login-message");
+
+      function setStatus(msg, color = "#888") {
+        gkStatus.textContent = msg;
+        gkStatus.style.color = color;
+      }
+
+      function setMessage(msg, color = "#1976d2") {
+        loginMessage.textContent = msg;
+        loginMessage.style.color = color;
+      }
+
+      // Function to get GateKeeper token
+      async function getGateKeeperToken() {
+        return new Promise((resolve, reject) => {
+          window.gateKeeper.ready(async function () {
+            try {
+              const token = await window.gateKeeper.execute(SITE_KEY, {
+                action: "login",
+              });
+              resolve(token);
+            } catch (err) {
+              reject(err);
+            }
+          });
+        });
+      }
+
+      // Function to attempt login with token
+      async function attemptLogin(token) {
+        try {
+          const username = document.getElementById("username").value;
+          const password = document.getElementById("password").value;
+
+          const resp = await fetch("http://localhost:4000/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, token, action: "login" }),
+          });
+
+          const data = await resp.json();
+          console.log("Response status:", resp.status);
+          console.log("Response data:", data);
+
+          if (!resp.ok) {
+            throw new Error(data && data.error ? data.error : "Login failed");
+          }
+
+          setMessage(
+            "Login successful! success: " + data.verification.evaluation_result.passed,
+            "#388e3c",
+          );
+          setStatus("");
+          loginBtn.disabled = false;
+          loginForm.reset();
+        } catch (err) {
+          throw err;
+        }
+      }
+
+      loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        setMessage("");
+        setStatus("Verifying you are human...");
+        loginBtn.disabled = true;
+
+        try {
+          // Get GateKeeper token
+          const token = await getGateKeeperToken();
+          setStatus("Verification passed. Logging in...", "#388e3c");
+
+          // Attempt login with token
+          await attemptLogin(token);
+        } catch (err) {
+          setStatus(
+            "Verification failed: " +
+              (err && err.message ? err.message : err),
+            "#d32f2f",
+          );
+          setMessage("Login blocked. Please try again.", "#d32f2f");
+          loginBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
