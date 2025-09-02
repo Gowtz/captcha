@@ -1,0 +1,110 @@
+[
+  {
+    "path": "/health",
+    "methods": [
+      "GET"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/execute",
+    "methods": [
+      "POST"
+    ],
+    "middlewares": [
+      "anonymous",
+      "validateExecuteRequest",
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/siteverify",
+    "methods": [
+      "POST"
+    ],
+    "middlewares": [
+      "anonymous",
+      "validateSiteVerifyRequest",
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/api/sites",
+    "methods": [
+      "POST",
+      "GET"
+    ],
+    "middlewares": [
+      "validateCreateSiteRequest",
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/api/sites/:id",
+    "methods": [
+      "PUT",
+      "DELETE"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/api/sites/:siteKey/analytics",
+    "methods": [
+      "GET"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/api/sites/:siteKey/verifications",
+    "methods": [
+      "GET"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/api/sites/:siteKey/evaluation-config",
+    "methods": [
+      "GET",
+      "PUT",
+      "DELETE"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/api/evaluation-configs/template",
+    "methods": [
+      "GET"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/api/health",
+    "methods": [
+      "GET"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  },
+  {
+    "path": "/gatekeeper.min.js",
+    "methods": [
+      "GET"
+    ],
+    "middlewares": [
+      "anonymous"
+    ]
+  }
+]

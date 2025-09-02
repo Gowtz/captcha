@@ -1,0 +1,13 @@
+# Main Docker Compose file for GateKeeper Service
+# This file references the organized Docker structure
+
+# For Production: Use docker/production/docker-compose.yml
+# For Development: Use docker/development/docker-compose.dev.yml
+
+# Quick commands:
+# Production: docker-compose -f docker/production/docker-compose.yml up -d
+# Development: docker-compose -f docker/development/docker-compose.dev.yml up -d
+
+# Or use the Makefile in the docker folder:
+# cd docker && make prod    # for production
+# cd docker && make dev     # for development
