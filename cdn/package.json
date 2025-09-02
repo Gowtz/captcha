@@ -1,0 +1,30 @@
+{
+  "name": "gatekeeper-cdn",
+  "version": "1.0.0",
+  "description": "GateKeeper CDN JavaScript library for behavior tracking",
+  "main": "dist/gatekeeper.umd.js",
+  "module": "dist/gatekeeper.es.js",
+  "types": "dist/gatekeeper.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/gatekeeper.d.ts",
+      "import": "./dist/gatekeeper.es.js",
+      "require": "./dist/gatekeeper.umd.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": ["captcha", "bot-protection", "behavior-tracking"],
+  "author": "GateKeeper",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "@vitejs/plugin-legacy": "^5.0.0",
+    "typescript": "^5.2.2",
+    "@types/node": "^20.0.0"
+  }
+}

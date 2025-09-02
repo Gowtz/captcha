@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateKeeper Test</title>
+</head>
+<body>
+    <h1>GateKeeper Test</h1>
+    <p>Check the console for test results.</p>
+    
+    <!-- Load the GateKeeper library -->
+    <script src="dist/gatekeeper.umd.js"></script>
+    
+    <script>
+        // Test 1: Check if gateKeeper is available immediately
+        console.log('Test 1: Checking if gateKeeper is available...');
+        if (typeof window.gateKeeper !== 'undefined') {
+            console.log('✅ gateKeeper is available on window object');
+        } else {
+            console.log('❌ gateKeeper is NOT available on window object');
+        }
+        
+        // Test 2: Check if ready method exists
+        console.log('Test 2: Checking if ready method exists...');
+        if (window.gateKeeper && typeof window.gateKeeper.ready === 'function') {
+            console.log('✅ ready method exists');
+        } else {
+            console.log('❌ ready method does not exist');
+        }
+        
+        // Test 3: Test the ready callback
+        console.log('Test 3: Testing ready callback...');
+        window.gateKeeper.ready(() => {
+            console.log('✅ GateKeeper is ready!');
+            
+            // Test 4: Check if execute method exists
+            if (typeof window.gateKeeper.execute === 'function') {
+                console.log('✅ execute method exists');
+            } else {
+                console.log('❌ execute method does not exist');
+            }
+        });
+        
+        // Test 5: Try to access ready property (this should not throw an error)
+        console.log('Test 5: Checking ready property access...');
+        try {
+            if (window.gateKeeper && window.gateKeeper.ready) {
+                console.log('✅ Successfully accessed ready property');
+            } else {
+                console.log('ℹ️ ready property is not directly accessible (this is expected)');
+            }
+        } catch (error) {
+            console.log('❌ Error accessing ready property:', error.message);
+        }
+    </script>
+</body>
+</html>
